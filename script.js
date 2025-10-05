@@ -6,11 +6,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     btn_elem.addEventListener('click', function () {
         let h = (+height_elem.value) / 100
-        let w = +weight_elem
+        let w = +weight_elem.value
         let imt = w / (h * h)
         output_elem.value = imt.toFixed(2)
     })
+
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('serviceWorker.js').then(registration => { console.log('SW Registred', registration) }).catch(error => { console.log('SW Failed', error) })
+        navigator.serviceWorker.register('serviceWorker.js').then(registration => 
+            { console.log('SW Registred', registration) }).catch(error => 
+                { console.log('SW Failed', error) })
     }
 })
